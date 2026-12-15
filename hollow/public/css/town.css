@@ -1,0 +1,113 @@
+/* Same paints, wood and paper as the game shell. */
+:root {
+  --font-ui: "Fredoka", "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", system-ui, sans-serif;
+  --font-display: "Baloo 2", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+:lang(zh-CN) { letter-spacing: normal; }
+[hidden] { display: none !important; }
+.town-front {
+  background: linear-gradient(transparent 50%, #2d1e1299 99%), url(/assets/art/welcome.webp) center center / cover fixed;
+  overflow: auto;
+}
+.town-welcome {
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 100%;
+  padding: max(6vh, env(safe-area-inset-top)) 12px max(5vh, env(safe-area-inset-bottom)); gap: 80px;
+}
+.town-wordmark {
+  display: block; text-align: center; margin: 0; color: #fff4ca; font: 1000 clamp(49px, 7vw, 98px)/1.25 "STKaiti", "KaiTi", "Microsoft YaHei", serif;
+  letter-spacing: .07em; transform: rotate(-3deg); paint-order: stroke fill; -webkit-text-stroke: .085em #683016;
+  text-shadow: 0 .045em #f8b646, 0 .09em #aa5116, 0 .13em #592711, 0 .15em .09em #70331583;
+}
+.town-wordmark::before {
+  display: inline-block; width: .94em; height: .94em; content: ""; background: url(/assets/art/windbell.svg) center / contain no-repeat;
+  vertical-align: -.1em; transform: rotate(-14deg); filter: drop-shadow(1px 5px 1px #78380455);
+}
+.slot-title .town-wordmark { font-size: clamp(34px, 9vmin, 58px); margin-bottom: 14px; }
+.town-arrive { display: grid; justify-items: center; text-align: center; color: white; text-shadow: 0 2px 4px #251100; }
+.town-arrive p { margin: 0 0 16px; font-size: 18px; font-weight: 700; }
+.town-arrive .btn { font-size: 23px; min-width: 212px; padding: 14px 36px 18px; text-decoration: none; }
+.town-links { display: flex; align-items: center; gap: 20px; margin-top: 14px; }
+.town-links > * { background: transparent; border: none; padding: 12px 0; color: inherit; font: 650 15px/1.5 var(--font-ui); text-shadow: inherit; cursor: pointer; text-decoration: none; }
+.town-links > :hover { text-decoration: underline; }
+#front-error:empty { display: none; }
+#town-dialog { width: min(92vw, 470px); max-height: 90dvh; padding: 12px; border: 0; color: var(--ink-900); }
+#town-dialog::backdrop { background: #3e261277; }
+#town-dialog .paper { padding: 20px; }
+#town-dialog h2 { margin: 0 0 16px; }
+#town-dialog #dismiss { float: right; }
+#choices { display: grid; gap: 14px; }
+#choices a { text-decoration: none; white-space: normal; overflow-wrap: anywhere; }
+.town-note { margin: 5vh auto; padding: clamp(20px, 5vw, 46px); max-width: min(680px, 94vw); line-height: 1.75; }
+.town-note h1, .town-note h2 { margin: 0; }
+.town-note h2 { font-size: 1.1rem; }
+.town-note .btn { text-decoration: none; }
+@media (max-height: 460px) {
+  .town-welcome { gap: 28px; }
+  .town-wordmark { font-size: 42px; }
+  .slot-title .town-wordmark { font-size: 32px; }
+}
+
+/* Keep the full original tool tray accessible only on the farm. */
+body[data-town] #hud > :is(.hud-tl, .hud-bl, #tracker, .hud-right, #hud-gear),
+body[data-town]:not(.farm-tools) #hud > :is(.hud-tr, #tray-wrap, #dock),
+body[data-town] #coach-slot, body[data-town] .coach-arrow, body[data-town] .level-card { display: none !important; }
+body[data-town] #hud > .town-strip {
+  position: absolute; inset: calc(14px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) auto max(16px, env(safe-area-inset-left));
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; pointer-events: none;
+}
+.town-player, .town-tools {
+  display: inline-flex; align-items: center; border-radius: 35px; font: 700 16px/1.25 var(--font-ui); padding: 5px; gap: 9px;
+  color: var(--ink-900); pointer-events: auto; border: none;
+}
+.town-player { padding-right: 18px; box-shadow: inset 0 0 0 2px #ffe8ae, 0 0 0 3px #723d20, 0 4px 9px #47220559; cursor: pointer; }
+.town-player .face { display: grid; place-items: center; width: 43px; height: 43px; border-radius: 50%; box-shadow: 0 0 0 2px #a06534; }
+.town-player time { display: block; text-align: left; font-size: 14px; color: var(--ink-500); font-variant-numeric: tabular-nums; }
+.town-tools { padding: 5px 7px; gap: 4px; }
+.town-shortcut {
+  position: relative; background: linear-gradient(#fffae8, #ffdfa0); color: var(--ink-900); border: 1px solid var(--wood-700);
+  border-radius: 32px; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; padding: 2px 13px 2px 8px;
+  font: inherit; gap: 4px; box-shadow: inset 0 -3px #e1b76d;
+}
+.town-shortcut svg { color: #924a1d; }
+.town-shortcut.unread::after { content: ""; width: 11px; height: 11px; background: #df5537; position: absolute; top: -2px; right: 5px; border-radius: 50%; box-shadow: 0 0 0 2px #fff6d3; }
+.town-shortcut:hover, .town-player:hover { filter: brightness(1.07); }
+.town-shortcut:active, .town-player:active { transform: scale(.96); }
+#hud > .town-foot {
+  position: absolute; display: flex; align-items: center; gap: 12px; bottom: max(22px, calc(env(safe-area-inset-bottom) + 12px));
+  left: 50%; transform: translateX(-50%); pointer-events: none;
+}
+#hud .town-foot .town-hint {
+  white-space: nowrap; padding: 10px 17px; font-weight: 600; font-size: 14px; border-radius: 22px;
+  color: var(--ink-700); opacity: .91; pointer-events: none;
+}
+.town-foot .btn { font-size: 16px; min-height: 42px; padding: 10px 22px; }
+body.farm-tools #hud > .town-foot { left: max(14px, env(safe-area-inset-left)); top: calc(env(safe-area-inset-top) + 84px); bottom: auto; transform: none; }
+body.farm-tools .town-player { display: none; }
+body.farm-tools .town-strip { right: auto; }
+body.farm-tools #hud > .hud-tr { top: max(16px, env(safe-area-inset-top)); }
+body.farm-tools #hud > .tray-wrap { max-width: calc(100vw - 16px); }
+.town-sheet { font-size: 16px; line-height: 1.6; }
+.town-sheet p { margin: 6px 0 14px; }
+.town-sheet h3 { margin: 0; font: 800 18px/1.45 var(--font-ui); }
+.town-sheet .town-fine, .town-memory small { font-size: 14px; color: var(--ink-500); }
+.town-memory, .town-conversation { display: flex; align-items: flex-start; gap: 12px; padding: 12px 4px; }
+.town-memory + .town-memory { border-top: 1px dashed var(--paper-edge); }
+.town-sheet .ic { flex-shrink: 0; }
+.town-choices { display: flex; gap: 12px 8px; flex-wrap: wrap; margin: 12px 0 20px; }
+.town-choices .btn { flex: 1 1 auto; min-height: 42px; text-decoration: none; }
+@media (max-width: 520px), (max-height: 500px) {
+  body[data-town] #hud > .town-strip { top: max(11px, env(safe-area-inset-top)); left: max(10px, env(safe-area-inset-left)); right: max(10px, env(safe-area-inset-right)); }
+  .town-player { font-size: 14px; padding-right: 11px; gap: 6px; }
+  .town-player .face { height: 36px; width: 36px; }
+  .town-tools { padding: 3px; gap: 2px; }
+  .town-shortcut { font-size: 14px; padding: 0 8px 0 5px; gap: 1px; }
+  .town-shortcut :is(svg, img) { width: 25px; height: 25px; }
+  .town-foot .btn { min-height: 40px; padding: 10px 17px; }
+  body.farm-tools .town-player { display: none; }
+  body.farm-tools #hud > .town-foot { top: calc(env(safe-area-inset-top) + 61px); }
+  .town-arrive p { font-size: 16px; }
+  body.farm-tools #hud > .tray-wrap { max-width: none; }
+}
+@media (max-height: 500px) {
+  body.farm-tools #hud > .town-foot { right: max(12px, env(safe-area-inset-right)); left: auto; top: auto; bottom: 15px; }
+}

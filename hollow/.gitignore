@@ -1,0 +1,10 @@
+/data/
+/data-dev/
+/data-*/
+/node_modules/
+*.log
+.env
+.env.*
+/screenshots/
+/profiles/
+/coverage/

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="走走逛逛，拜访邻居，在风铃小镇过自己的日子。" data-i18n-attr="content:multi.ld.description">
+  <title>风铃小镇</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/shell.css">
+  <link rel="stylesheet" href="/css/farm.css">
+  <link rel="stylesheet" href="/css/town.css">
+</head>
+<body class="town-front">
+  <main class="town-welcome">
+    <h1 class="town-wordmark">风铃小镇</h1>
+    <section class="town-arrive">
+      <p id="greeting">去街上走走，或者坐着等风来。</p>
+      <a class="btn" id="continue" hidden>回到小镇</a>
+      <button class="btn" id="new-town" type="button">搬进小镇</button>
+      <div class="town-links">
+        <button id="more-towns" hidden>其他小镇</button>
+        <button id="recover">找回存档</button>
+        <a href="/privacy">存档说明</a>
+      </div>
+      <p id="front-error" role="alert"></p>
+    </section>
+  </main>
+  <dialog id="town-dialog" class="wood">
+    <section class="paper">
+      <button class="btn btn--small btn--paper" id="dismiss">关闭</button>
+      <h2 id="dialog-title"></h2>
+      <div id="choices"></div>
+    </section>
+  </dialog>
+  <noscript>试玩需要启用 JavaScript 和 WebGL2。</noscript>
+  <script type="module" src="/js/landing.js"></script>
+</body>
+</html>
